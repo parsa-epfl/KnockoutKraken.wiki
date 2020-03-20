@@ -1,8 +1,4 @@
-Welcome to the armflex wiki!
+Welcome to the KnockoutKraken wiki!
 
 
-
-
-How to add instructions to the verification benches
-
-How to run the test benches Home
+How to add instructions to the soft-core.

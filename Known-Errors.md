@@ -15,6 +15,7 @@ Vivado%
 ```
 
 #### Solution:
+Make sure to source all requiered files.
 See [aws-fpga](https://github.com/aws/aws-fpga) installation by following this [guide](https://github.com/aws/aws-fpga/blob/master/hdk/cl/examples/hello_world_hlx/README.md). 
 Snippet from guide:
 ________________________________________________________________

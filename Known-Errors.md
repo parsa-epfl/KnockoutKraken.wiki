@@ -40,7 +40,7 @@ ________________________________________________________________
 ```
 INFO: [IP_Flow 19-1839] IP Catalog is up to date.
 INFO: [make_faas 10-1] Finished setting up project armflex for enhanced FaaS flow with Vivado HLx.
-ERROR: [Vivado 12-172] File or Directory '${FPGA_AWS_DIR}/hdk/common/shell_v04261818/design/ip/axi_register_slice/sim/axi_register_slice.v' does not exist
+ERROR: [Vivado 12-172] File or Directory '${$AWS_FPGA_REPO_DIR}/hdk/common/shell_v04261818/design/ip/axi_register_slice/sim/axi_register_slice.v' does not exist
 ```
 #### Solution:
 ???

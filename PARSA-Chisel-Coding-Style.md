@@ -51,10 +51,10 @@ class SampleModuleB extends Module{
 }
 ```
 
-3. **Enumeration.** Use prefix `e` plus capitalized name to denote an enumeration value. You can add any `_` in the name for your convenience.
+3. **Enumeration.** Use prefix `s` plus capitalized name to denote an enumeration value. You can add any `_` in the name for your convenience.
 
 ```scala
-val eREADING :: eWRITING_BACK :: eWAITING :: Nil = Enum(3)
+val sREADING :: sWRITING_BACK :: sWAITING :: Nil = Enum(3)
 ```
 
 4. **Variance.** Same as scala convention, we encourage to use a single upper case letter like `T` and `A` to represent a Variance. If you really want to give a meaningful name, please keep it the same as the rule of naming classes. We suggest you add `Type` in the end to make it identified.

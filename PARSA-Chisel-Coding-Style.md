@@ -47,7 +47,7 @@ class SampleModule extends Module{
 ```scala
 class SampleModuleB extends Module{
   val state_r = RegInit(0.U(8.W)) 
-  val anotherState_r = Reg(UInt(16.W)) // stay another part to camel case while add suffix.
+  val anotherState_r = Reg(UInt(16.W)) // stay another part to camel case while adding suffix.
 }
 ```
 

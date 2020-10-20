@@ -22,8 +22,8 @@ class SampleModule extends Module{
       val addr = UInt(12.W)
       val data = UInt(512.W)
     })
-    // This is also suitable for ValidIO
-    val addrGroup_i = Flipped(ValidIO(new Bundle{
+    // This is also suitable for ValidIO / Valid
+    val addrGroup_i = Flipped(Valid(new Bundle{
       val vAddr = UInt(64.W)
       val pAddr = UInt(32.W)
     }))

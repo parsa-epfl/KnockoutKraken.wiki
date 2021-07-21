@@ -81,9 +81,18 @@ This structure should be located in the host:
 1. Transactions listed before already require intervention from the host and emulator
 2. To take the decision to either pop or push a free PA address one must detect synonyms, which is done in the host
 
-### Inverted Page Table
+### Inverted Page Table (Reverse Map in Linux)
 
+Virtual Memory can have multiple virtual addresses pointing to the same physical address.
+In classical systems, the OS keeps and updates a structure named Reverse Map, this structure is used when a physical page is deallocated to destroy all the corresponding virtual address mappings.
+Here, we use QEMU translation system to detect synonyms and store in software a Reverse Map of the FPGA Page Table, this is totally abstracted from the OS running inside QEMU and to QEMU itself. 
 
+Actions that require updating the Reverse Map are:
+1. On a page fault completion, add the new translation to the Reverse Map
+2. On a page translation eviction, remove the translation from the Reverse Map 
+3. On a physical page eviction, use the Reverse Map to evict all other translations mapping to the same page
+
+Given that these 3 operations requires already the intervention of the host and QEMU, this structure is located and managed by the host.
 
 ### Emulator Translation System
 

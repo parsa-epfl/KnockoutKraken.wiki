@@ -8,14 +8,14 @@ _Challenges_.
 - Initially, the emulator has the complete state and the FPGA has no state available
 - The emulator only intervenes to execute an instruction in very uncommon cases
 - The pipeline can only see the virtual address space
-- The emulator and the pipeline are able to execute the same virtual memory location instructions to different physical spaces (host/FPGA) requiring some sort of synchronisation
+- The emulator and the pipeline are able to execute instructions accessing the same virtual memory location in different physical address spaces (host/FPGA) requiring some sort of synchronisation
 - FPGA's physical address scheme is independent of the host or emulator's physical address scheme
 - We must rely on the emulator’s internal functions to help us interact with the guest’s physical space 
 - The system running multiple processor contexts can have multiple virtual addresses spaces: 
 <br/> -> homonyms, identical VAs pointing to different PAs 
 <br/> -> synonyms, multiple VAs pointing to same PA
 - The FPGA's DRAM of 64GB can require up to 2e24 pages translations
-- Memory operations to devices address space 
+- Memory operations to devices/IO address space
 
 _Requirements._
 1. FPGA's physical address space requires a structure to store virtual address (VA->PA) mappings
@@ -29,7 +29,7 @@ _Supporting Structures and Behaviour._
 1. A new independent Page Table (PT) (guest VA -> FPGA PA)
 2. A stack with all the free physical addresses
 3. The virtually addressed translations must use the address space id (asid)
-4. An Inverted Page Table (IPT) from guest PA -> VA to detect synonyms
+4. A Reverse Map from guest PA -> VA to detect synonyms
 5. Hijack the emulator's internal translation system
 6. Memory instructions in the emulator must be instrumented to check and synchronise page before executing in case the page is in the FPGA
 
@@ -38,13 +38,12 @@ _Supporting Structures and Behaviour._
 # Design
 
 // Insert image here with high level overview
+
 Any element has the choice to either be managed by the emulator/host or managed by hardware/FPGA.
-Rationale behind this decision is usually dictated by latency and bandwidth requirements, or sometimes because it must rely on emulator internal mechanisms.
+Rationale behind this decision is usually dictated by latency and bandwidth requirements, or sometimes because it must rely on emulator internal mechanisms to complete.
 
 
-## FPGA Physical Address Space Management
-
-In this section we mention all the mechanism that allow the virtual addressing of FPGA's physical memory.
+**_FPGA Physical Address Space Management._** In this section we mention all the mechanism that allow the virtual addressing of FPGA's physical memory.
 
 ### Page Table
 

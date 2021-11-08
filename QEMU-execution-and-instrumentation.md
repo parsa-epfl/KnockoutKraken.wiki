@@ -121,7 +121,7 @@ void HELPER(devteroflex_example_instrumentation)(CPUARMState *env, uint64_t arg1
 #endif
 ```
 
-3. Now that we have a helper, we will insert it two places in the translation process, first after fetching the instruction:
+3. Now that we have a helper, we will insert it two places in the translation process, first after fetching the instruction (`arm_ldl_code`):
 ```
 static void disas_a64_insn(CPUARMState *env, DisasContext *s) {
     uint32_t insn;
@@ -132,7 +132,7 @@ static void disas_a64_insn(CPUARMState *env, DisasContext *s) {
     ...
 }
 ``` 
-And as a second example on exception returns:
+And as a second example on exception returns (`ERET switch case`):
 ```
 static void disas_uncond_b_reg(DisasContext *s, uint32_t insn) {
    ...
@@ -149,6 +149,7 @@ static void disas_uncond_b_reg(DisasContext *s, uint32_t insn) {
    ...
 }
 ```
+
 
 
 ## Some tricks that are related to QEMU execution

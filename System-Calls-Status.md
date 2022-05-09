@@ -2,7 +2,7 @@ System call|Status|Which test?
 -|-|-
 | For system verification |
 ||
-fork              | Verifying | loader.c
+fork              | Doesn't work | loader.c
 clock_nanosleep() | Doesn't work | sleep.c
 getpid()          | Works | getpid
 ||

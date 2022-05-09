@@ -38,7 +38,7 @@ set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet
 | Memory |
 openat          | :heavy_check_mark: | test_fopen.c
 read            | :heavy_check_mark: | test_fread.c, test_fread_buffer.c
-write           | :x: | puts.c | 
+write           | :x: | puts.c | Sometimes it runs till the end of the syscall, but printed data is trashed | Pinpoint fix by rerunning in debug mode
 close           | :heavy_check_mark: | test_fclose.c |
 mmap            | :heavy_check_mark: | test_mmap_strong.c, test_memsvc_segfault.c | | 
 mremap          | :heavy_check_mark: | test_mmap.c, test_memsvc_segfault.c        | | 
@@ -48,22 +48,20 @@ brk             | :heavy_check_mark: | puts.c, fopen.c
 newfstatat, pread6 | ? | no test yet
 ||
 | Extra |
-clock_nanosleep() | Doesn't work | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) |
+clock_nanosleep() | :heavy_check_mark: | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) | 
 getpid()          | :heavy_check_mark: | getpid.c
-rt_sigaction()    |       | test_memsvc_segfault.c | Registers segfault routine 
+rt_sigaction()    | | test_memsvc_segfault.c | Registers segfault routine 
 access, rseq, prlimit64, getrandom | ? | No test yet
-
 
 ***
 ## Known errors due to QEMU:
-- sleep fails in singlestepping [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
-- managing when the CPU sleeps (EXCP_HALTED) flag on transplants [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
-- icount leads to IRQ's singlestep error in debug mode [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36) [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
+- managing when the CPU sleeps (EXCP_HALTED) flag on transplants when running multiple CPU's [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
+- IRQ's (due to icount depleted) singlestepping error in debug mode [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36) [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 
 ***
 
 ## Known errors due to AWS FPGA
-1. We see divergence between simulation and FPGA
+1. We see divergence between simulation and FPGA where it deadlocks on the FPGA
 2. Only difference is AXI interconnect, as rest is a blackbox
 3. We brought up the AWS simulation infrastructure to pinpoint the error (1rst April - 17th April)
 4. The AWS simulation showed us that operation ordering can come up in different order

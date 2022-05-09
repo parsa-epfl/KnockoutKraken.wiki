@@ -1,8 +1,13 @@
+This guide shows our different methods to built the path 
+
+***
 
 Methodology:
 1. Create a small unit test to confirm the base functionality of the system-calls  
 2. If the unit test fails, run in debug mode to find the point of divergence
 3. Fix one by one till the full system call passes
+
+
 
 System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-

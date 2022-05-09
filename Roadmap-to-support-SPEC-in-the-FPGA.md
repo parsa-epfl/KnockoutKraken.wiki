@@ -17,22 +17,21 @@ fork              | Works | fork.c, loader.c | | Make sure add a copy on write t
 exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | 
 ||
 | Used by SPEC |
-||
 openat          | Works | test_fopen.c
 read            | Works | test_fread.c, test_fread_buffer.c
 write           | Doesn't Work | puts.c |
 close           | Works | test_fclose.c
-newfstatat      | Doesn't Work | puts.c | see puts.c write
 mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
 mremap          | Works | test_mmap.c, test_memsvc_segfault.c        | | 
 mprotect        | Works | test_mmap.c, test_memsvc_segfault.c        | | 
 munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
 brk             | Works | puts.c, fopen.c
 rt_sigaction()  | | test_memsvc_segfault.c
-| No tests yet |
-pread64         , access          ,  set_tid_address , arch_prctl      , set_robust_list , exit_group      , rseq            , prlimit64       , getrandom       ,
-| Extra |
 ||
+| No tests yet |
+newfstatat, pread64, access,  set_tid_address, arch_prctl, set_robust_list, exit_group, rseq, prlimit64, getrandom,
+||
+| Extra |
 clock_nanosleep() | Doesn't work | sleep.c
 getpid()          | Works | getpid
 

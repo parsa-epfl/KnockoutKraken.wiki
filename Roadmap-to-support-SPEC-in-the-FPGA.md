@@ -13,6 +13,8 @@ Methodology:
 2. If the unit test fails, run in debug mode to find the point of divergence
 3. Fix one by one till the full system call passes
 
+
+#### List of all syscalls
 | SYSCALLS | | | | | |
 | -------- |-|-|-|-|-|
 | FILE | openat :heavy_check_mark: | access | read :heavy_check_mark: | write :x: | close :heavy_check_mark: |
@@ -22,6 +24,8 @@ Methodology:
 | SCHEDULE | rseq | | RESOURCES | prlimit64
 | FUNCTION | getrandom 
 
+
+#### More detailed list
 System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-
 ||

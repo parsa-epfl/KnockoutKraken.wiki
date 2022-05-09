@@ -1,7 +1,6 @@
 This guide shows our different methods to be able to run SPEC in the FPGA 
 
 ***
-
 ## System calls
 
 Methodology:
@@ -35,10 +34,8 @@ newfstatat, pread64, access,  set_tid_address, arch_prctl, set_robust_list, exit
 clock_nanosleep() | Doesn't work | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) |
 getpid()          | Works | getpid
 
-
 ***
-
-Known errors due to QEMU:
+## Known errors due in QEMU:
 - sleep fails in singlestepping [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 - managing when the CPU sleeps (EXCP_HALTED) flag on transplants [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
 - icount leads to IRQ's singlestep error in debug mode
@@ -59,13 +56,19 @@ Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducin
 ***
 
 ## MMU
-
 - Page Table set fetched from DRAM that leads to set duplication [#52](https://github.com/parsa-epfl/KnockoutKraken/issues/52)
 
 ***
+## Pipeline
+- Correct support for MADD/MSUB
 
-Benchmarking the system, we want to check the latencies and throughput into:
+***
 
+## Benchmarking System
+We want to check the latencies and throughput of operations to get estimated performance:
+- How much does a transplant cost?
+- What is the average cost to access DRAM?
+- What is the throughput in best case scenario ? (e.g. Matrix multiply)
 
 ***
 

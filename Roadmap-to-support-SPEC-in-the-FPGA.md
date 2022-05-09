@@ -5,6 +5,20 @@ Even though QEMU executes the system-call, it can have impacts on the FPGA.
 
 For e.g.: changes to page permissions, page flushes, synchronising pages, and transplants.
 
+***
+
+# Research
+### Benchmarking System
+We want to check the latencies and throughput of operations to get estimated performance:
+- How much does a transplant cost?
+- What is the average cost to access DRAM?
+- What is the throughput in best case scenario ? (e.g. Matrix multiply)
+
+
+
+***
+# System development
+
 Here's a resume of what's working (with QEMU attached):
 - Classic page faults: FPGA demanding pages to read and write (any test)
 - Cache evictions and write back due to page synchronisation (any test)
@@ -98,13 +112,6 @@ Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducin
 ### Pipeline
 - Add again support for MADD/MSUB instruction (3-sources data-processing 3DP)
 
-***
-
-## Benchmarking System
-We want to check the latencies and throughput of operations to get estimated performance:
-- How much does a transplant cost?
-- What is the average cost to access DRAM?
-- What is the throughput in best case scenario ? (e.g. Matrix multiply)
 
 ***
 

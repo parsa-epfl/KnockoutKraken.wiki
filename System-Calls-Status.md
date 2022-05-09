@@ -1,8 +1,14 @@
+Methodology:
+1. Create a small unit test to confirm the base functionality of the system-calls  
+2. If the unit test fails, run in debug mode to find the point of divergence
+3. Fix one by one till the full system call passes
+
 System call|Status|Which test?|Why is it not working?|Expected fix
 -|-|-|-|-
 | To run with DevteroFlex attached |
 ||
-fork              | Doesn't work | loader.c
+fork              | Work | fork.c, loader.c | | Make sure add a copy on write to strengthen it
+exec              | Doesn't work | loader.c | | We are running in debug mode and fixing one by one the divergent points
 ||
 | Used by SPEC |
 ||
@@ -13,10 +19,10 @@ write           | Doesn't Work | puts.c
 close           | Works | test_fclose.c
 pread64         |
 newfstatat      | Doesn't Work | puts.c
-mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c
-mremap          | Works | test_mmap.c, test_memsvc_segfault.c
-mprotect        | Works | test_mmap.c, test_memsvc_segfault.c
-munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c
+mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
+mremap          | Works | test_mmap.c, test_memsvc_segfault.c        | | 
+mprotect        | Works | test_mmap.c, test_memsvc_segfault.c        | | 
+munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
 brk             | Works | puts.c, fopen.c
 set_tid_address | |
 arch_prctl      | |

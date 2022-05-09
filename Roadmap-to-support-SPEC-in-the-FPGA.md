@@ -27,7 +27,7 @@ munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c | |
 brk             | Works | puts.c, fopen.c
 rt_sigaction()  | | test_memsvc_segfault.c
 ||
-| No specific tests yet | Some calls are used in `loader.c`
+| No specific tests yet | | Some calls are used in `loader.c`
 newfstatat, pread64, access,  set_tid_address, arch_prctl, set_robust_list, exit_group, rseq, prlimit64, getrandom |
 ||
 | Extra |

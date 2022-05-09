@@ -2,6 +2,7 @@ This guide shows our different methods to be able to run SPEC in the FPGA.
 As SPEC mostly consists of User-mode code, we run the system-call in QEMU.
 
 Even though QEMU executes the system-call, it can have impacts on the FPGA.
+
 For e.g.: changes to page permissions, page flushes, synchronising pages, and transplants.
 
 ***

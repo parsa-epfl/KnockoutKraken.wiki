@@ -5,6 +5,13 @@ Even though QEMU executes the system-call, it can have impacts on the FPGA.
 
 For e.g.: changes to page permissions, page flushes, synchronising pages, and transplants.
 
+Here's a resume of what's working:
+- Classic page faults: FPGA demanding pages to read and write (any test)
+- Page synchronisation: QEMU requesting an FPGA page to modify (multiple tests)
+- Page permission changes on segfault -> recall page from FPGA and update permissions (`test_memsvc_segfault.c`)
+- Page evictions when forking -> clearing TLB's, synchronising modified pages (`fork.c`)
+- Forking a simple program (`fork.c`)
+
 ***
 ## System calls
 

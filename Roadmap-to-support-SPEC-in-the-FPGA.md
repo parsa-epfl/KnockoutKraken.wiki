@@ -21,7 +21,7 @@ set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet
 openat          | Works | test_fopen.c
 read            | Works | test_fread.c, test_fread_buffer.c
 write           | Doesn't Work | puts.c | 
-close           | Works | test_fclose.c
+close           | Works | test_fclose.c |
 mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
 mremap          | Works | test_mmap.c, test_memsvc_segfault.c        | | 
 mprotect        | Works | test_mmap.c, test_memsvc_segfault.c        | | 

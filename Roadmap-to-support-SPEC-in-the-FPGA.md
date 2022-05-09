@@ -14,6 +14,13 @@ Here's a resume of what's working (with QEMU attached):
 - Page evictions when forking -> clearing TLB's, synchronising modified pages (`fork.c`)
 - Forking a simple program (`fork.c`)
 
+Here's the major bug fixes we are working on:
+- Be able to load a binary with DevteroFlex attached -> `loader.c`
+- Be able to run in the FPGA correctly -> fix MMU-QEMU interface / AXI-AXIL assumption dependencies
+
+What's next:
+- Be able to run multiple cpu's with QEMU
+
 ***
 ## System calls
 

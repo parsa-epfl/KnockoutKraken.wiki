@@ -1,5 +1,5 @@
 This guide shows our different methods to be able to run SPEC in the FPGA.
-As SPEC mostly consists of User-mode code, we run the system-call in QEMU.
+As SPEC mostly consists of User-mode code, we run the system-calls in QEMU.
 
 Even though QEMU executes the system-call, it can have impacts on the FPGA.
 
@@ -26,30 +26,28 @@ System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-
 ||
 | Threads |
-fork              | Works | fork.c, loader.c | | Make sure add a copy on write to strengthen it
-exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | 
+fork              | :heavy_check_mark: | fork.c, loader.c | | Make sure add a copy on write to strengthen it
+exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | Fix QEMU singlestepping with IRQ
 exit_group        | ? | loader.c | loader.c crashed before trying to execute this syscall
 set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet 
 ||
 | Memory |
-openat          | Works | test_fopen.c
-read            | Works | test_fread.c, test_fread_buffer.c
-write           | Doesn't Work | puts.c | 
-close           | Works | test_fclose.c |
-mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
-mremap          | Works | test_mmap.c, test_memsvc_segfault.c        | | 
-mprotect        | Works | test_mmap.c, test_memsvc_segfault.c        | | 
-munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
-brk             | Works | puts.c, fopen.c
+openat          | :heavy_check_mark: | test_fopen.c
+read            | :heavy_check_mark: | test_fread.c, test_fread_buffer.c
+write           | :x: | puts.c | 
+close           | :heavy_check_mark: | test_fclose.c |
+mmap            | :heavy_check_mark: | test_mmap_strong.c, test_memsvc_segfault.c | | 
+mremap          | :heavy_check_mark: | test_mmap.c, test_memsvc_segfault.c        | | 
+mprotect        | :heavy_check_mark: | test_mmap.c, test_memsvc_segfault.c        | | 
+munmap          | :heavy_check_mark: | test_mmap_strong.c, test_memsvc_segfault.c | | 
+brk             | :heavy_check_mark: | puts.c, fopen.c
 newfstatat, pread6 | ? | no test yet
 ||
 | Extra |
 clock_nanosleep() | Doesn't work | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) |
-getpid()          | Works | getpid.c
+getpid()          | :heavy_check_mark: | getpid.c
 rt_sigaction()    |       | test_memsvc_segfault.c | Registers segfault routine 
 access, rseq, prlimit64, getrandom | ? | No test yet
-
-
 
 
 ***

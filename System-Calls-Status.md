@@ -16,8 +16,8 @@ close           | Works | test_fclose.c
 pread64         |
 newfstatat      | Verified by accident. Called initially by glib. | puts.c
 mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c
-mremap          | verifying | test_mmap.c, test_memsvc_segfault.c
-mprotect        | verifying | test_mmap.c, test_memsvc_segfault.c
+mremap          | Works | test_mmap.c, test_memsvc_segfault.c
+mprotect        | Works | test_mmap.c, test_memsvc_segfault.c
 munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c
 brk             | Works | puts.c, fopen.c
 set_tid_address | |

@@ -58,7 +58,7 @@ access, rseq, prlimit64, getrandom | ? | No test yet
 
 ***
 
-## FPGA
+## Running in AWS FPGA
 1. We see divergence between simulation and FPGA
 2. Only difference is AXI interconnect, as rest is a blackbox
 3. We brought up the AWS simulation infrastructure to pinpoint the error (1rst April - 17th April)
@@ -71,11 +71,11 @@ Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducin
 
 ***
 
-## MMU
+## Architecture (RTL)
+### MMU
 - Page Table set fetched from DRAM that leads to set duplication [#52](https://github.com/parsa-epfl/KnockoutKraken/issues/52)
 
-***
-## Pipeline
+### Pipeline
 - Add again support for MADD/MSUB instruction (3-sources data-processing 3DP)
 
 ***

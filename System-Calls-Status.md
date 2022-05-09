@@ -49,3 +49,5 @@ Running in the actual FPGA
 2. How long has it been since I started doing this operation
 3. How long will it take me
 
+
+Forecast of how long it's going to take to finish the errors to execute SPEC

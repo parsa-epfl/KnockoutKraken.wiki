@@ -19,7 +19,7 @@ mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c
 mremap          | verifying | test_mmap.c, test_memsvc_segfault.c
 mprotect        | verifying | test_mmap.c, test_memsvc_segfault.c
 munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c
-brk             | Verified by accident. Called initially by glib. | puts.c, fopen.c
+brk             | Works | puts.c, fopen.c
 set_tid_address | |
 arch_prctl      | |
 set_robust_list | |

@@ -1,10 +1,8 @@
 System call|Status|Which test?
 -|-|-
-| For system verification |
+| To run with DevteroFlex attached |
 ||
 fork              | Doesn't work | loader.c
-clock_nanosleep() | Doesn't work | sleep.c
-getpid()          | Works | getpid
 ||
 | Used by SPEC |
 ||
@@ -28,4 +26,8 @@ rseq            | |
 prlimit64       | |
 getrandom       | Doesn't Work | puts.c
 rt_sigaction()  | | test_memsvc_segfault.c
+| Extra |
+||
+clock_nanosleep() | Doesn't work | sleep.c
+getpid()          | Works | getpid
 

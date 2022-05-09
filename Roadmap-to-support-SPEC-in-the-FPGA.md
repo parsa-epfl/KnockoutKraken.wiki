@@ -13,6 +13,15 @@ Methodology:
 2. If the unit test fails, run in debug mode to find the point of divergence
 3. Fix one by one till the full system call passes
 
+| SYSCALLS | | | | | |
+| -------- |-|-|-|-|-|
+| FILE | openat :heavy_check_mark: | access | read :heavy_check_mark: | write :x: | close :heavy_check_mark: |
+|      | pread64  | newfstatat
+| MEM  | mmap :heavy_check_mark: | mremap :heavy_check_mark: | mprotect :heavy_check_mark: | munmap :heavy_check_mark: | brk :heavy_check_mark: | 
+| THREAD | set_tid_address | arch_prctl | set_robust_list (LOCK) | exit_group
+| SCHEDULE | rseq | | RESOURCES | prlimit64
+| FUNCTION | getrandom 
+
 System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-
 ||
@@ -41,14 +50,7 @@ rt_sigaction()    |       | test_memsvc_segfault.c | Registers segfault routine
 access, rseq, prlimit64, getrandom | ? | No test yet
 
 
-| SYSCALLS | | | | | |
-| -------- |-|-|-|-|-|
-| FILE | openat | access | read | write | close |
-|      | pread64  | newfstatat
-| MEM  | mmap   | mremap | mprotect | munmap  | brk | 
-| THREAD | set_tid_address | arch_prctl | set_robust_list (LOCK) | exit_group
-| SCHEDULE | rseq | | RESOURCES | prlimit64
-| FUNCTION | getrandom 
+
 
 ***
 ## Known errors due to QEMU:

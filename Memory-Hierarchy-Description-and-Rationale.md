@@ -6,7 +6,7 @@ We are in a context of two semi-independent systems, a full-system emulator and 
 
 _Challenges_. 
 - Initially, the emulator has the complete state and the FPGA has no state available
-- The emulator only intervenes to execute an instruction in very uncommon cases
+- The emulator only intervenes to execute an instruction in rare cases
 - The pipeline can only see the virtual address space
 - The emulator and the pipeline are able to execute instructions accessing the same virtual memory location in different physical address spaces (host/FPGA) requiring some sort of synchronisation
 - FPGA's physical address scheme is independent of the host or emulator's physical address scheme

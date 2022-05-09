@@ -60,16 +60,11 @@ Running in the actual FPGA:
 2. Only difference is AXI interconnect, as rest is a blackbox
 3. We brought up the AWS simulation infrastructure to pinpoint the error (1rst April - 17th April)
 4. The AWS simulation showed us that operation ordering can come up in different order
-=>
-Sending the Translation to the MMU and informing the MMU that the transaction is available can be executed in the wrong order
 
+Bug: Translation to the MMU and informing the MMU that the transaction is available can be executed in the wrong order
 Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducing polling registers
 1. Fix transplants unit - (20th April - 25th April)
 2. Fix MMU - (27th April - 12th May)
-
-1. Why was the problem faces that led us to this chain of events
-2. How long has it been since I started doing this operation
-3. How long will it take me
 
 ***
 

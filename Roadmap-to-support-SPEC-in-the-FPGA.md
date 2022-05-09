@@ -10,29 +10,40 @@ Methodology:
 
 System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-
-| To run with DevteroFlex attached |
 ||
+| Threads |
 fork              | Works | fork.c, loader.c | | Make sure add a copy on write to strengthen it
 exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | 
+exit_group        | ? | loader.c | loader.c crashed before trying to execute this syscall
+set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet 
 ||
-| Used by SPEC |
+| Memory |
 openat          | Works | test_fopen.c
 read            | Works | test_fread.c, test_fread_buffer.c
-write           | Doesn't Work | puts.c |
+write           | Doesn't Work | puts.c | 
 close           | Works | test_fclose.c
 mmap            | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
 mremap          | Works | test_mmap.c, test_memsvc_segfault.c        | | 
 mprotect        | Works | test_mmap.c, test_memsvc_segfault.c        | | 
 munmap          | Works | test_mmap_strong.c, test_memsvc_segfault.c | | 
 brk             | Works | puts.c, fopen.c
-rt_sigaction()  | | test_memsvc_segfault.c
-||
-| No specific tests yet | | Some calls are used in `loader.c`
-newfstatat, pread64, access,  set_tid_address, arch_prctl, set_robust_list, exit_group, rseq, prlimit64, getrandom |
+newfstatat, pread6 | ? | no test yet
 ||
 | Extra |
 clock_nanosleep() | Doesn't work | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) |
-getpid()          | Works | getpid
+getpid()          | Works | getpid.c
+rt_sigaction()    |       | test_memsvc_segfault.c | Registers segfault routine 
+access, rseq, prlimit64, getrandom | ? | No test yet
+
+
+| SYSCALLS | | | | | |
+| -------- |-|-|-|-|-|
+| FILE | openat | access | read | write | close |
+|      | pread64  | newfstatat
+| MEM  | mmap   | mremap | mprotect | munmap  | brk | 
+| THREAD | set_tid_address | arch_prctl | set_robust_list (LOCK) | exit_group
+| SCHEDULE | rseq | | RESOURCES | prlimit64
+| FUNCTION | getrandom 
 
 ***
 ## Known errors due in QEMU:

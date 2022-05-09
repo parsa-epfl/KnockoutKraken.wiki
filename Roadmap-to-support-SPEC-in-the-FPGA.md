@@ -54,7 +54,7 @@ access, rseq, prlimit64, getrandom | ? | No test yet
 ## Known errors due to QEMU:
 - sleep fails in singlestepping [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 - managing when the CPU sleeps (EXCP_HALTED) flag on transplants [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
-- icount leads to IRQ's singlestep error in debug mode
+- icount leads to IRQ's singlestep error in debug mode [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36) [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 
 ***
 

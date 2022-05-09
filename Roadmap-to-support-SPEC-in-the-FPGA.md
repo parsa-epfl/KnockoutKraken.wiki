@@ -60,7 +60,7 @@ Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducin
 
 ***
 ## Pipeline
-- Correct support for MADD/MSUB
+- Add again support for MADD/MSUB instruction (3-sources data-processing 3DP)
 
 ***
 

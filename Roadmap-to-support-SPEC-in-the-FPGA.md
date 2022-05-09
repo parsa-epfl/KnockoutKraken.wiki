@@ -1,9 +1,11 @@
-This guide shows our different methods to built the path 
+This guide shows our different methods to be able to run SPEC in the FPGA 
 
 ***
 
+## System calls
+
 Methodology:
-1. Create a small unit test with system call  
+1. Create a small unit test with system call
 2. If the unit test fails, run in debug mode to find the point of divergence
 3. Fix one by one till the full system call passes
 
@@ -41,21 +43,17 @@ rt_sigaction()  | | test_memsvc_segfault.c
 clock_nanosleep() | Doesn't work | sleep.c
 getpid()          | Works | getpid
 
-***
-
-Known errors in MMU design:
-- Page Table set fetched from DRAM that leads to set duplication [#52](https://github.com/parsa-epfl/KnockoutKraken/issues/52)
 
 ***
 
 Known errors due to QEMU:
 - sleep fails in singlestepping [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 - managing when the CPU sleeps (EXCP_HALTED) flag on transplants [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
-- icount leads to IRQ's which fails in Debug mode
+- icount leads to IRQ's singlestep error in debug mode
 
 ***
 
-Running in the actual FPGA:
+## FPGA
 1. We see divergence between simulation and FPGA
 2. Only difference is AXI interconnect, as rest is a blackbox
 3. We brought up the AWS simulation infrastructure to pinpoint the error (1rst April - 17th April)
@@ -63,8 +61,14 @@ Running in the actual FPGA:
 
 Bug: Translation to the MMU and informing the MMU that the transaction is available can be executed in the wrong order
 Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducing polling registers
-1. Fix transplants unit - (20th April - 25th April)
-2. Fix MMU - (27th April - 12th May)
+1. Fix transplants unit - (20th April - 25th April) [#51](https://github.com/parsa-epfl/KnockoutKraken/pull/51)
+2. Fix MMU - (28th April - 12th May) [branch](https://github.com/parsa-epfl/KnockoutKraken/tree/rm-mmu-queue-axil)
+
+***
+
+## MMU
+
+- Page Table set fetched from DRAM that leads to set duplication [#52](https://github.com/parsa-epfl/KnockoutKraken/issues/52)
 
 ***
 

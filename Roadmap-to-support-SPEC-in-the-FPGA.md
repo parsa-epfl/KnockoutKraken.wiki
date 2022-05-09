@@ -51,14 +51,14 @@ access, rseq, prlimit64, getrandom | ? | No test yet
 | FUNCTION | getrandom 
 
 ***
-## Known errors due in QEMU:
+## Known errors due to QEMU:
 - sleep fails in singlestepping [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 - managing when the CPU sleeps (EXCP_HALTED) flag on transplants [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
 - icount leads to IRQ's singlestep error in debug mode
 
 ***
 
-## Running in AWS FPGA
+## Known errors due to AWS FPGA
 1. We see divergence between simulation and FPGA
 2. Only difference is AXI interconnect, as rest is a blackbox
 3. We brought up the AWS simulation infrastructure to pinpoint the error (1rst April - 17th April)
@@ -71,7 +71,7 @@ Fix: Disassociate AXIL-AXI order assumption by using AXI protocol and introducin
 
 ***
 
-## Architecture (RTL)
+## Architectural errors (RTL)
 ### MMU
 - Page Table set fetched from DRAM that leads to set duplication [#52](https://github.com/parsa-epfl/KnockoutKraken/issues/52)
 

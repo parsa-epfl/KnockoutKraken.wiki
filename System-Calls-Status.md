@@ -8,7 +8,7 @@ System call|Status|Which test?|Why is it not working?|Expected fix
 | To run with DevteroFlex attached |
 ||
 fork              | Work | fork.c, loader.c | | Make sure add a copy on write to strengthen it
-exec              | Doesn't work | loader.c | | We are running in debug mode and fixing one by one the divergent points
+exec              | Doesn't work | loader.c | Verify that exec is the loader.c failure | We are running in debug mode and fixing one by one the divergent points
 ||
 | Used by SPEC |
 ||

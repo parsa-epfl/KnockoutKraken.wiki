@@ -38,16 +38,23 @@ clock_nanosleep() | Doesn't work | sleep.c
 getpid()          | Works | getpid
 
 
-Errors due to the MMU design
+Errors due to the MMU design:
 1. 
 2. 
 3. 
 
-Running in the actual FPGA
+Known errors due to QEMU:
+1. Sleep
+2. icount
+3. 
+
+Running in the actual FPGA:
 
 1. Why was the problem faces that led us to this chain of events
 2. How long has it been since I started doing this operation
 3. How long will it take me
+
+Benchmarking the system:
 
 
 Forecast of how long it's going to take to finish the errors to execute SPEC

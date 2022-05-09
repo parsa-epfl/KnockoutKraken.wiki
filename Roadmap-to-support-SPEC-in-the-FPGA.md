@@ -4,7 +4,7 @@ Methodology:
 2. If the unit test fails, run in debug mode to find the point of divergence
 3. Fix one by one till the full system call passes
 
-System call|Status|Which test?|Why is it not working?|Expected fix
+System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-
 | To run with DevteroFlex attached |
 ||
@@ -56,6 +56,5 @@ Running in the actual FPGA:
 3. How long will it take me
 
 Benchmarking the system:
-
 
 Forecast of how long it's going to take to finish the errors to execute SPEC

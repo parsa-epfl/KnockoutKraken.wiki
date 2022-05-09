@@ -17,7 +17,7 @@ Methodology:
 #### List of all syscalls
 | SYSCALLS | | | | | |
 | -------- |-|-|-|-|-|
-| FILE | openat :heavy_check_mark: | access | read :heavy_check_mark: | write :x: | close :heavy_check_mark: |
+| FILE | openat :heavy_check_mark: | access | read :heavy_check_mark: | write :x: (`puts.c`) | close :heavy_check_mark: |
 |      | pread64  | newfstatat
 | MEM  | mmap :heavy_check_mark: | mremap :heavy_check_mark: | mprotect :heavy_check_mark: | munmap :heavy_check_mark: | brk :heavy_check_mark: | 
 | THREAD | set_tid_address | arch_prctl | set_robust_list (LOCK) | exit_group
@@ -31,21 +31,22 @@ System call | Status | Which test? | Why is it not working? | Expected fix
 ||
 | Threads |
 fork              | :heavy_check_mark: | fork.c, loader.c | | Make sure add a copy on write to strengthen it
-exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | Fix QEMU singlestepping with IRQ
+exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | Fix QEMU singlestepping with IRQ [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 exit_group        | ? | loader.c | loader.c crashed before trying to execute this syscall
-set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet 
+set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet, confirmed whenever they are included in `loader.c`
 ||
-| Memory |
+| File |
 openat          | :heavy_check_mark: | test_fopen.c
 read            | :heavy_check_mark: | test_fread.c, test_fread_buffer.c
 write           | :x: | puts.c | Sometimes it runs till the end of the syscall, but printed data is trashed | Pinpoint fix by rerunning in debug mode
 close           | :heavy_check_mark: | test_fclose.c |
+access, newfstatat, pread64 | ? | no test yet
+| Memory |
 mmap            | :heavy_check_mark: | test_mmap_strong.c, test_memsvc_segfault.c | | 
 mremap          | :heavy_check_mark: | test_mmap.c, test_memsvc_segfault.c        | | 
 mprotect        | :heavy_check_mark: | test_mmap.c, test_memsvc_segfault.c        | | 
 munmap          | :heavy_check_mark: | test_mmap_strong.c, test_memsvc_segfault.c | | 
 brk             | :heavy_check_mark: | puts.c, fopen.c
-newfstatat, pread6 | ? | no test yet
 ||
 | Extra |
 clock_nanosleep() | :heavy_check_mark: | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) | 
@@ -55,7 +56,7 @@ access, rseq, prlimit64, getrandom | ? | No test yet
 
 ***
 ## Known errors due to QEMU:
-- managing when the CPU sleeps (EXCP_HALTED) flag on transplants when running multiple CPU's [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
+- Running multiple CPU's: managing when the CPU sleeps (EXCP_HALTED) flag on transplants [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36)
 - IRQ's (due to icount depleted) singlestepping error in debug mode [#36](https://github.com/parsa-epfl/KnockoutKraken/issues/36) [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35)
 
 ***

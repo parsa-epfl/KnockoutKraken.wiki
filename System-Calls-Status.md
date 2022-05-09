@@ -38,6 +38,10 @@ clock_nanosleep() | Doesn't work | sleep.c
 getpid()          | Works | getpid
 
 
+Errors due to the MMU design
+1. 
+2. 
+3. 
 
 Running in the actual FPGA
 

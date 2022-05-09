@@ -30,7 +30,7 @@ set_robust_list | |
 exit_group      | |
 rseq            | |
 prlimit64       | |
-getrandom       | Doesn't Work | puts.c
+getrandom       | Doesn't Work | puts.c | Verify this makes sense
 rt_sigaction()  | | test_memsvc_segfault.c
 | Extra |
 ||

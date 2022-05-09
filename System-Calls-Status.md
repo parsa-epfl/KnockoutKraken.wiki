@@ -37,3 +37,11 @@ rt_sigaction()  | | test_memsvc_segfault.c
 clock_nanosleep() | Doesn't work | sleep.c
 getpid()          | Works | getpid
 
+
+
+Running in the actual FPGA
+
+1. Why was the problem faces that led us to this chain of events
+2. How long has it been since I started doing this operation
+3. How long will it take me
+

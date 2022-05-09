@@ -14,7 +14,7 @@ System call | Status | Which test? | Why is it not working? | Expected fix
 | To run with DevteroFlex attached |
 ||
 fork              | Work | fork.c, loader.c | | Make sure add a copy on write to strengthen it
-exec              | Doesn't work | loader.c | Verify that exec is the loader.c failure | We are running in debug mode and fixing one by one the divergent points
+exec              | Works? | loader.c | At 80% of the loader execution we received an IRQ that made verification crash | 
 ||
 | Used by SPEC |
 ||

@@ -19,6 +19,7 @@ Here's the major bug fixes we are working on:
 - Be able to run in the FPGA correctly -> fix MMU-QEMU interface / AXI-AXIL assumption dependencies
 
 What's next:
+- Pinpoint why `puts.c` is not working
 - Be able to run multiple cpu's with QEMU
 
 ***

@@ -46,7 +46,7 @@ Methodology:
 | FILE | openat :heavy_check_mark: | access | read :heavy_check_mark: | write :heavy_check_mark: (`puts.c`) | close :heavy_check_mark: |
 |      | pread64  | newfstatat
 | MEM  | mmap :heavy_check_mark: | mremap :heavy_check_mark: | mprotect :heavy_check_mark: | munmap :heavy_check_mark: | brk :heavy_check_mark: | 
-| THREAD | set_tid_address | arch_prctl | set_robust_list (LOCK) | exit_group
+| THREAD | set_tid_address | arch_prctl | set_robust_list (LOCK) | exit_group :heavy_check_mark:
 | SCHEDULE | rseq | | RESOURCES | prlimit64
 | FUNCTION | getrandom 
 

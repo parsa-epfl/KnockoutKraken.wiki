@@ -56,9 +56,11 @@ System call | Status | Which test? | Why is it not working? | Expected fix
 -|-|-|-|-
 ||
 | Threads |
+clone             | :heavy_check_mark: | fork.c, loader.c |
 fork              | :heavy_check_mark: | fork.c, loader.c | | Make sure add a copy on write to strengthen it
 exec              | :heavy_check_mark: | loader.c | 
 exit_group        | :heavy_check_mark: | loader.c |
+wait              | :heavy_check_mark: | loader.c |
 set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet, confirmed whenever they are included in `loader.c`
 ||
 | File |
@@ -66,7 +68,12 @@ openat          | :heavy_check_mark: | test_fopen.c
 read            | :heavy_check_mark: | test_fread.c, test_fread_buffer.c
 write           | :heavy_check_mark: | puts.c |
 close           | :heavy_check_mark: | test_fclose.c |
-access, newfstatat, pread64 | ? | no test yet
+newfstatat      | ? | gcc |
+faccess.        | ? | gcc |
+getcwd          | ? | gcc |
+readlinkat      | ? | gcc |
+unlinkat        | ? | gcc |
+  pread64 | ? | no test yet
 | Memory |
 mmap            | :heavy_check_mark: | test_mmap_strong.c, test_memsvc_segfault.c | | 
 mremap          | :heavy_check_mark: | test_mmap.c, test_memsvc_segfault.c        | | 
@@ -77,7 +84,10 @@ brk             | :heavy_check_mark: | puts.c, fopen.c
 | Extra |
 clock_nanosleep() | :heavy_check_mark: | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) | 
 getpid()          | :heavy_check_mark: | getpid.c
-rt_sigaction()    | | test_memsvc_segfault.c | Registers segfault routine 
+rt_sigaction()    | | test_memsvc_segfault.c, gcc | Registers segfault routine 
+prlimit64    | | gcc | Registers segfault routine 
+pipe | | gcc |
+
 access, rseq, prlimit64, getrandom | ? | No test yet
 
 ***

@@ -85,7 +85,7 @@ brk             | :heavy_check_mark: | puts.c, fopen.c
 clock_nanosleep() | :heavy_check_mark: | sleep.c | [#35](https://github.com/parsa-epfl/KnockoutKraken/issues/35) | 
 getpid()          | :heavy_check_mark: | getpid.c
 rt_sigaction()    | | test_memsvc_segfault.c, gcc | Registers segfault routine 
-prlimit64    | | gcc | Registers segfault routine 
+prlimit64    | | gcc | 
 pipe | | gcc |
 
 access, rseq, prlimit64, getrandom | ? | No test yet

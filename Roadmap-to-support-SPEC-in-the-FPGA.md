@@ -61,7 +61,7 @@ fork              | :heavy_check_mark: | fork.c, loader.c | | Make sure add a co
 exec              | :heavy_check_mark: | loader.c | 
 exit_group        | :heavy_check_mark: | loader.c |
 wait              | :heavy_check_mark: | loader.c |
-set_tid_address, arch_prctl, set_robust_list, | ? | No test file yet, confirmed whenever they are included in `loader.c`
+set_tid_address, arch_prctl, set_robust_list, | ? |
 ||
 | File |
 openat          | :heavy_check_mark: | test_fopen.c
